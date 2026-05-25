@@ -1,0 +1,461 @@
+Otimização II
+Prof. Dr. Paulo Roberto Maia
+Paulo.maia@inatel.br P108 ­ Otimização II
+
+Agenda
+ Modelo M/M/1  Modelo M/M/s>1  Modelo M/M/1/K  Modelo M/M/s>1/K  Modelo M/M/1/N  Modelo M/M/s>1/N  Modelo M/G/1  Modelo com prioridades
+2
+
+Modelo M/M/1/K
+
+NÚMERO TOTAL DE CLIENTES = K
+
+CHEGADA DE CLIENTES ...
+
+CANAL DE SERVIÇO
+
+SAÍDA
+
+Distr. Poisson Média  cheg/t
+
+FILA DE CLIENTES
+
+Sistema de 1 fila e 1 canal
+
+Distr. Exponencial Média  atend/t
+
+3
+
+Modelo M/M/1/K
+Características gerais
+ Chegadas: ocorrem segundo uma distribuição de Poisson com média  chegadas/tempo.
+ Tempos de atendimento: seguem a distribuição exponencial com média 1/.  Número de atendimentos: segue a distribuição de Poisson com média ;  O atendimento à fila é feito pela ordem de chegada.  Número finito de clientes igual a K.
+4
+
+Modelo M/M/1/K
+
+Equações básicas do modelo
+
+Probabilidade de haver 0 cliente no sistema
+
+1 -  0 = 1 - +1
+
+ = 
+
+Probabilidade de haver n clientes no sistema
+
+
+
+=
+
+1
+
+1 -  - +1
+
+,
+
+  = 1, 2, ... , 
+
+5
+
+Modelo M/M/1/K
+
+Medidas de efetividade
+
+Número médio de clientes na fila:  =  - (1 - 0)
+
+Tempo
+
+médio
+
+de
+
+espera
+
+na
+
+fila:
+
+
+
+=
+
+ 
+
+-1
+  =   = (1 - )
+=0
+
+ ( + 1)+1 Número médio de clientes no sistema:  = 1 -  - 1 - +1
+
+ Tempo médio gasto no sistema:  = 
+
+-1
+  =   = (1 - )
+=0
+
+6
+
+Modelo M/M/1/K
+Exemplo 1
+Clientes chegam a uma pequena agência bancária segunda um processo de Poisson com taxa de = 0,3 clientes por minuto. O atendimento é prestado por um único servidor, na ordem de chegada, em um tempo com média igual a 2 minutos, o sistema tem uma capacidade K = 2. Determine:
+a) A probabilidade de o sistema estar vazio. b) O número médio de clientes no sistema. c) O número médio de clientes na fila. d) A probabilidade de existir dois clientes no sistema. e) O tempo médio de espera na fila. f) O tempo médio de permanência no sistema.
+7
+
+Modelo M/M/1/K
+Exemplo 2
+Clientes chegam a uma pequena agência bancária segunda um processo de Poisson com taxa de = 3 clientes por minuto. O atendimento é prestado por um único servidor, na ordem de chegada, em um tempo com média igual a 0,25 minutos. O sistema acima tem uma capacidade k = 5. Determine:
+a) A probabilidade de o sistema estar vazio. (0,3041) b) O número médio de clientes no sistema. (1,7009) c) O número médio de clientes na fila. (1,005) d) A probabilidade de existir 4 clientes no sistema. (0,09623) e) O tempo médio de permanência no sistema.(0,6111) f) O tempo médio de espera na fila. (0,3611)
+8
+
+Modelo M/M/s>1/K
+
+NÚMERO TOTAL DE CLIENTES = K
+
+CHEGADA DE CLIENTES
+
+CANAIS DE SERVIÇO
+
+...
+
+SAÍDA
+
+Distr. Poisson Média  cheg/t
+
+FILA DE CLIENTES
+
+Sistema de 1 fila e n canais
+
+Distr. Exponencial Média  atend/t
+9
+
+Modelo M/M/s>1/K
+Características gerais
+ Chegadas: ocorrem segundo uma distribuição de Poisson com média  chegadas/tempo.
+ Tempos de atendimento: seguem a distribuição exponencial com média 1/.  Número de atendimentos: segue a distribuição de Poisson com média ;  O atendimento à fila é feito pela ordem de chegada.  Número de canais de serviço: S  Número finito de cientes igual a K.
+10
+
+Modelo M/M/s>1/K
+
+Equações básicas do modelo
+
+Probabilidade de haver 0 cliente no sistema
+
+    
+
+
+
+ -
+
+0 = 1  ! + ! ×  
+
+=0
+
+=+1
+
+  = 
+
+Probabilidade de haver n clientes no sistema:
+
+  
+
+    
+
+ > 
+
+()  = ! × 0
+
+()  = ! - × 0
+
+ = 0
+
+11
+
+Modelo M/M/s>1/K
+
+Medidas de efetividade
+
+Número
+
+médio
+
+de
+
+clientes
+
+na
+
+fila:
+
+
+
+=
+
+0() ! (1 - )2
+
+[1
+
+-
+
+-
+
+-
+
+ -  -
+
+1- ]
+
+Tempo médio de espera na fila:
+
+
+
+=
+
+ 
+
+
+
+-1
+ =   = (1 - )
+=0
+
+-1
+
+-1
+
+Número médio de clientes no sistema:  =   +  +  1 -  
+
+=0
+
+=0
+
+-1
+
+ Tempo médio gasto no sistema:  = 
+
+  =   = (1 - )
+=0
+
+12
+
+Modelo M/M/s>1/K
+Exemplo 1
+Suponha que o serviço de atendimento ao cliente (SAC) de uma empresa atualmente é realizado por 1 atendente. As chamadas dos clientes ocorrem aleatoriamente a uma taxa de 5 por hora, de acordo com uma distribuição de Poisson. O atendente pode atender às chamadas a uma taxa média de 7 por hora, segundo uma distribuição exponencial. O SAC pode manter no máximo de 4 ligações em espera em qualquer momento. Assim, se uma nova chamada for efetuada quando o sistema de atendimento já está com 5 ligações em espera, a nova chamada recebe um sinal de ocupado.
+Uma maneira de reduzir o número de chamadas que recebem o sinal de ocupado é aumentar o número de chamadas que podem ser colocadas em espera. Contudo, se uma chamada for atendida apenas para aguardar longamente por atendimento, a pessoa que chamou pode achar essa situação pior do que receber o sinal de ocupado. Em função desse cenário, o presidente da empresa deseja investigar qual o efeito da adição de um segundo atendente no número de chamadas que recebem o sinal de ocupado e no tempo médio que os clientes devem esperar para serem atendidos. Calcule W, Wq, L, Lq e P5, para 1 e 2 atendentes.
+13
+
+Modelo M/M/s>1/K
+
+Exemplo 2
+
+Considere uma estação de inspeção de emissão de gases poluentes de automóveis com três boxes de inspeção, onde cada boxe tem capacidade para apenas um carro. É razoável assumir que carros esperam de tal maneira que quando um boxe se torna livre, o carro no início da fila entra no boxe. A estação pode acomodar quatro carros esperando (sete na estação) a cada tempo. O padrão é Poisson com uma média de um carro a cada minuto durante os períodos de pico. O tempo de serviço é exponencial com média de 6 minutos. I. M. Fussy, o inspetor chefe, deseja saber:
+
+a) A probabilidade de o sistema estar vazio. (0,00088)
+
+b) O número médio de carros no sistema. (6,0631)
+
+c) O número médio de carros na fila. (3,0920)
+
+d) O tempo médio de permanência no sistema.(12,2442)
+
+e) O tempo médio de espera na fila. (6,2439)
+
+f) O número esperado de carros por hora que não podem entrar na estação devido a lotação
+
+máxima ser atingida. (30,29)
+
+14
+
+Modelo M/M/1 com população finita
+
+CHEGADA DE CLIENTES
+
+POPULAÇÃO - N
+CANAL DE SERVIÇO
+...
+
+SAÍDA
+
+Distr. Poisson Média  cheg/t
+
+FILA DE CLIENTES
+
+Sistema de 1 fila e 1 canal
+
+Distr. Exponencial Média  atend/t
+
+15
+
+Modelo M/M/1 com população finita
+
+Equações básicas do modelo
+
+Probabilidade de haver 0 cliente no sistema
+
+
+
+!
+
+ 
+
+0 = 1   -  ! 
+
+=0
+
+  = 
+
+Probabilidade de haver n clientes no sistema
+
+!    =  -  !  × 0   = 1, 2, ... , 
+16
+
+Modelo M/M/1 com população finita
+
+Medidas de efetividade
+Número médio de clientes na fila:  =  -
+
+ +   (1 - 0)
+
+Tempo médio de espera na fila:
+
+
+
+=
+
+ 
+
+  = (N - )
+
+ Número médio de clientes no sistema:  =  -  (1 - 0)
+
+ Tempo médio gasto no sistema:  = 
+
+  = (N - )
+
+17
+
+Modelo M/M/1 com população finita
+Exemplo 1
+Uma empresa fabricante de tecidos, possui 10 máquinas idênticas que são utilizadas na fabricação de fios coloridos. A quebra dessas máquinas ocorrem segundo uma distribuição de Poisson, com média de 0,01 quebra por hora de operação. A empresa perde $100 para cada hora que uma máquina está inoperante. Existe um técnico responsável pelo conserto das máquinas. O tempo de conserto das máquinas é exponencialmente distribuído com uma média de 8 horas por conserto. Dessa forma, consertos são realizados a uma taxa de 1/8 máquina por hora. Considerando que cada técnico custa $20 por hora, a alta gerência da empresa quer analisar o impacto da adição de outro técnico, no tempo médio necessário para consertar uma máquina. Calcule as características operacionais, L, Lq, W e Wq para um técnico.
+18
+
+Modelo M/M/1 com população finita
+Exemplo 2
+Uma fábrica de semicondutores utiliza cinco robôs na fabricação de placas de circuito. Os robôs quebram periodicamente, e a companhia possui um técnico para consertá-los. Quando um é consertado, o tempo até a próxima quebra é pensado ser exponencialmente distribuído com uma média de 30h. A fábrica tem um backlog de encomendas, garantindo que todos os robôs em condições operacionais estarão trabalhando. O tempo de reparo para cada serviço é exponencialmente distribuído com uma média de 3h. O gerente da fábrica deseja saber: a) o número de robôs operacionais a qualquer hora. (4,360 robôs) b) o tempo parado de cada robô que necessita de reparo. (4,400 h) c) a porcentagem de tempo ocioso de cada técnico. (0,5640)
+19
+
+Modelo M/M/s>1 com população finita
+
+CHEGADA DE CLIENTES
+
+POPULAÇÃO - N CANAIS DE SERVIÇO
+
+...
+
+SAÍDA
+
+Distr. Poisson Média  cheg/t
+
+FILA DE CLIENTES
+
+Sistema de 1 fila e n canais
+
+Distr. Exponencial Média  atend/t
+20
+
+Modelo M/M/s>1 com população finita
+
+Equações básicas do modelo
+
+Probabilidade de haver 0 cliente no sistema
+
+-1
+
+!
+
+  
+
+!
+
+ 
+
+0 = 1   -  ! !  +   -  ! ! - 
+
+=0
+
+=
+
+Probabilidade de haver n clientes no sistema
+
+  
+
+!
+
+ 
+
+ =  -  ! !  × 0
+
+    
+
+!
+
+ 
+
+ =  -  ! ! -  × 0
+
+  = 
+ > 
+ = 0
+21
+
+Modelo M/M/s>1 com população finita
+
+Medidas de efetividade
+
+Número médio de clientes na fila:  =  -
+
+ 
+
+( - )
+
+Tempo médio de espera na fila:
+
+
+
+=
+
+ 
+
+  = (N - )
+
+
+Número médio de clientes no sistema:  =  
+=1
+
+ Tempo médio gasto no sistema:  = 
+
+  = (N - )
+
+22
+
+Modelo M/M/s>1 com população finita
+Exemplo 1
+Uma empresa fabricante de tecidos, possui 10 máquinas idênticas que são utilizadas na fabricação de fios coloridos. A quebra dessas máquinas ocorrem segundo uma distribuição de Poisson, com média de 0,01 quebra por hora de operação. A empresa perde $100 para cada hora que uma máquina está inoperante. Existe um técnico responsável pelo conserto das máquinas. O tempo de conserto das máquinas é exponencialmente distribuído com uma média de 8 horas por conserto. Dessa forma, consertos são realizados a uma taxa de 1/8 máquina por hora. Considerando que cada técnico custa $20 por hora, a alta gerência da empresa quer analisar o impacto da adição de outro técnico, no tempo médio necessário para consertar uma máquina. Calcule as características operacionais, L, Lq, W e Wq para 2 técnicos.
+23
+
+Modelo M/M/s>1 com população finita
+Exemplo 2
+Uma fábrica de semicondutores utiliza cinco robôs na fabricação de placas de circuito. Os robôs quebram periodicamente, e a companhia possui dois técnicos para consertá-los. Quando um é consertad, o tempo até a próxima quebra é pensado ser exponencialmente distribuído com uma média de 30h. A fábrica tem um backlog de encomendas, garantindo que todos os robôs em condições operacionais estarão trabalhando. O tempo de reparo para cada serviço é exponencialmente distribuído com uma média de 3h. O gerente da fábrica deseja saber: a) o número de robôs operacionais a qualquer hora. (4,535 robôs) b) o tempo parado de cada robô que necessita de reparo. (3,075 h) c) a porcentagem de tempo ocioso de cada técnico. (0,9279)
+24
+
+Referencial Bibliográfico
+- Frederick S. Hillier, Gerald J. Lieberman; Introdução à Pesquisa Operacional; 9ª Edição, Editora Mc Graw Hill; 2013. - Marcos Arenales, Vinícius Armentano, Reinaldo Morabito, HoracioYanasse; Pesquisa Operacional; 6ª Edição, Editora
+Campus, 2007. - Eduardo L. de Andrade, Introdução a Pesquisa Operacional; 4ª Edição; Editora LTC; 2009. - Wagner, H.M., Pesquisa Operacional, 2a edição. Prentice-Hall do Brasil, 1986. - Taha, H. A., Pesquisa Operacional, 8a edição. Pearson (Prentice-Hall), 2008
+
+Sobre a disciplina
+Dúvidas?
+26
+
+Obrigado!
+
+

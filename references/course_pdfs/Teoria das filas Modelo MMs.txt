@@ -1,0 +1,958 @@
+Otimização II
+Prof. Dr. Paulo Roberto Maia
+Paulo.maia@inatel.br P108 ­ Otimização II
+
+Agenda
+ Modelo M/M/1  Modelo M/M/s>1  Modelo M/M/1/K  Modelo M/M/s>1/K  Modelo M/M/1/N  Modelo M/M/s>1/N  Modelo M/G/1  Modelo com prioridades
+2
+
+Conceito
+
+Introdução
+
+ Teoria das filas ou teoria de congestão inicialmente motivada por aplicação em sistemas telefônicos, é o ramo da Pesquisa Operacional que estuda as relações entre as demandas em um sistema e os atrasos sofridos pelos usuários deste sistemas.
+
+3
+
+Introdução
+
+Filas de espera aparecem em qualquer sistema de produção, particularmente em
+
+sistemas de serviços:  Bancos
+
+ Supermercados
+
+ Correios
+
+ Postos de gasolina
+
+Sistemas de manufatura: produtos aguardando processamento em máquinas ou estação de trabalho.
+
+Sistemas de transporte:
+
+ aviões
+
+ navios
+
+4
+
+Introdução
+Sistemas computacionais:  tarefas aguardando processamento em computadores  pacotes de dados aguardando transmissão em rede.
+As formações de filas ocorrem porque a procura pelo serviço é maior do que a capacidade do sistema de atender a esta procura. As possíveis razões para não aumentar a capacidade de atendimento são basicamente duas: inviabilidade econômica e limitação de espaço.
+5
+
+Introdução
+Dessa forma, a Teoria das Filas tenta através de análises matemáticas detalhadas encontrar um ponto de equilíbrio que satisfaça o cliente e seja viável economicamente para o provedor do serviço.
+A teoria das filas foi desenvolvida para prover modelos que retratem previamente o comportamento de um sistema que forneça serviços que possuam demandas que aumentem aleatoriamente.
+6
+
+Descrição do Problema de Filas
+
+Um sistema de filas pode ser descrito como clientes chegando, esperando pelo serviço, se não forem atendidos imediatamente, e saindo do sistema após serem atendidos. O termo cliente é usado de maneira geral e não implica necessariamente num cliente humano.
+
+CHEGADA DE
+
+CLIENTES
+
+...
+
+CANAL DE SERVIÇO
+
+SAÍDA
+
+FILA DE CLIENTES
+
+Sistema de 1 fila e 1 canal
+
+7
+
+Descrição do Problema de Filas
+Na maioria dos casos, seis características básicas de processos de filas fornecem uma descrição adequada de um sistema de filas:
+(1) padrão de chegada dos clientes (2) padrão de serviço dos servidores (3) disciplina de filas (4) capacidade do sistema (5) número de canais de serviço (6) número de estágio de serviços.
+8
+
+Características dos Processos de Filas
+
+Processo de chegada, disciplina da fila e processo de serviço.
+
+CANAIS DE SERVIÇO
+
+CHEGADA DE CLIENTES
+
+...
+FILA DE CLIENTES
+
+SAÍDA . . .
+
+Sistema de 1 fila e n canais
+9
+
+Características dos Processos de Filas
+Padrão de chegada dos clientes
+Nos processos de filas comuns, os processos de chegadas são estocásticos, ou seja, desenvolvem-se no tempo e no espaço conforme leis de probabilidade. Assim, é necessário conhecer a distribuição de probabilidade descrevendo os tempos entre as sucessivas chegadas dos clientes (tempos de interchegada). Também é necessário saber se os clientes podem chegar simultaneamente (chegada batch).
+10
+
+Características dos Processos de Filas
+
+Padrão de chegada dos clientes
+
+As chegadas de clientes a um sistema ocorrem de forma aleatória.
+
+Probabilidade
+
+Distribuição de Probabilidades
+do Número de Chegadas /tempo
+
+Número de
+
+Chegadas / t
+
+11
+
+Características dos Processos de Filas
+Padrão de serviço dos servidores
+O processo de serviço pode depender do número de clientes esperando pelo serviço. Um servidor pode trabalhar mais rápido se a fila estiver aumentando, ou, caso contrário, pode ser tornar confuso é ficar mais lento. A situação na qual o serviço depende do número de clientes na fila é conhecida como serviço dependente do estado.
+12
+
+Características dos Processos de Filas
+
+Padrão de atendimentos
+
+O atendimento de clientes ocorre de forma aleatória.
+
+LEVANTAMENTO ESTATÍSTICO: determinar a distribuição de probabilidades do número de atendimentos ou da duração de cada atendimento.
+
+Probabilidade
+
+Distribuição de Probabilidades do Número de Atendimentos /tempo
+
+Número de
+
+1
+
+2
+
+3
+
+4
+
+5
+
+67
+
+atendimentos/t
+
+13
+
+Características dos Processos de Filas
+Disciplina de filas
+
+A disciplina de filas refere-se a maneira como os clientes são escolhidos
+
+para entrar em serviço após uma fila ser formada. A maioria das disciplinas
+
+comuns que podem ser observadas na vida diária é FCFS (First-Come-First-
+
+Served), ou seja, o primeiro a chegar é o primeiro a ser servido. Entretanto,
+
+existem outras disciplinas, tais como, LCFS(Last-Come-First-Served), aplicável
+
+em sistemas de controle de estoque onde o item mais recente é mais fácil
+
+de ser apanhado, e diversas outras disciplinas baseadas em esquemas de
+
+prioridade.
+
+14
+
+Características dos Processos de Filas
+Capacidade do sistema
+Em alguns processos de filas existe uma limitação física da quantidade de espaço na fila, de modo que, se as filas alcançarem um certo comprimento, nenhum novo cliente poderá entrar no sistema até que espaço disponível seja obtido com o atendimento de um cliente e a consequente diminuição do tamanho da fila. Estas situações são referidas como sistemas de filas finitos, ou seja, existe um limite finito do tamanho máximo do sistema.
+15
+
+Características dos Processos de Filas
+Número de canais de serviço
+
+Quando o número de canais de serviço são definidos, tipicamente estão
+
+sendo determinados o número de estações de serviços paralelos que podem
+
+servir os clientes simultaneamente.
+
+CANAL DE SERVIÇO
+
+CHEGADA DE
+
+CLIENTES
+
+...
+
+SAÍDA
+
+FILA DE
+
+CLIENTES
+
+Sistema de 1 fila e 3 canais
+
+16
+
+Características dos Processos de Filas
+
+Número de canais de serviço
+
+CHEGADA DE CLIENTES CHEGADA DE CLIENTES CHEGADA DE CLIENTES
+
+FILA DE CLIENTES
+...
+
+CANAL DE SERVIÇO
+
+...
+
+...
+
+Sistema de 3 fila e 3 canais
+
+SAÍDA
+
+1- Sistema com canal simples
+2- Sistema Multicanal com Fila única
+3- Sistema Multicanal com Fila individual
+17
+
+Descrição do Problema de Filas
+
+Número de estágios de serviço
+
+Um sistema de filas pode ter um único estágio de serviço, como no caso da
+
+barbearia, ou pode ter vários estágios. Um sistema de multi-estágio pode
+
+ser exemplificado como um procedimento de exame físico, onde cada paciente
+
+passa por diversos exames, tais como: sangue, vista, urina e etc.
+
+Sistema de multi-estágio
+
+Fonte de usuários
+
+Fila 1
+
+Fila 2
+
+|||||
+
+|||||
+
+Servidor 1
+
+Servidor 2
+
+Outro exemplo: reciclagem no processo de manufatura
+18
+
+Notação de Kendall-Lee
+A notação de processos de filas mais utilizada atualmente foi proposta por Kendall, em 1953, e é descrita por um série de símbolos, tais como, A/B/m/C/k/N.
+A primeira característica A refere-se à distribuição de probabilidade do processo de chegada dos clientes, podendo ser:
+A=D: determinística, não é regido por fenômenos aleatórios. A=M: distribuição exponencial, sem memória; A= Ep: distribuição de Erlang com parâmetro de forma A=G: distribuição genérica.
+A segunda característica B refere-se ao o padrão de serviço de acordo com a distribuição de probabilidade para o tempo de serviço, com as mesmas variações de A
+19
+
+Notação de Kendall-Lee
+A terceira característica m refere-se ao número de canais de serviços paralelos (servidores).
+C especifica a disciplina da fila, por exemplo C= FCFS (first come, first served), LCFS (last come, first served) ex. elevador lotado ou SIRO (service in random order) ex. embarque metrô.
+k indica o número máximo de usuários do sistema ( incluindo usuários em serviço ou em fila) exemplo: K=10
+N indica o tamanho da população, exemplo N=100. Podemos ter K=  (sistema de capacidade ilimitada) e N=  (sistema de população infinita).
+20
+
+Notação de Kendall-Lee
+
+Caracteristicas
+Distribuição de Tempo de chegada (A) Distribuição de Tempo de Serviço (B)
+Número de servidores em paralelo (m)
+Disciplina da Fila ( C )
+Número máximo de usuários ( K) Tamanho da população ( N)
+
+Símbolo Explicação M Exponencial (markoviana) D Degenerada (tempos constantes) Ek Erlang (parâmetro de forma =k) G Genérica ou GI (genérica independente)
+FCFS First Come First Served LCFS Last Come First Served SIRO service in random order 1,2,..., 1,2,...,
+
+Por exemplo, a notação M/G/3/FCFS/10/100 indica:
+
+ Sistema de filas com intervalo de tempo entre chegadas exponencial;
+
+ Tempo de serviço com distribuição genérica;
+
+ Três servidores idênticos em paralelo;
+
+ Disciplina da fila ao chegar FCFS
+
+ Capacidade limitada a 10 ( max. 3 servidores + 7 usuários)  Tamanho da população finita = 100
+
+21
+
+Notação de Kendall-Lee
+Use a notação de Kendall para classificar as seguintes situações:
+ Corredor único para a lavagem automática de carros;  Padaria padrão;  Travessia do rio por balsas;  Elevador;  Bancos;  Supermercados;  Serviço de atendimento ao cliente  Posto de gasolina;  Call center  Consultório médico
+22
+
+Notação de Kendall-Lee
+
+De acordo com a notação de Kendall, decodifique o sistema de filas abaixo:
+
+D
+
+D
+
+3
+
+FIFO
+
+10
+
+50
+
+G
+
+Ep
+
+15
+
+SIRO
+
+7
+
+150
+
+M
+
+M
+
+70
+
+FIFO
+
+
+
+
+
+Ep
+
+D
+
+1
+
+LIFO
+
+10
+
+500
+
+23
+
+Parâmetros de sistemas de filas
+Em muitos sistemas de filas, a chegada de usuários ocorre de maneira totalmente aleatória, ou seja, a chegada de um usuário não é influenciada pelo instante atual ou pelo tempo decorrido desde a última chegada ou o último término do serviço. Nestes casos, esses intervalos de tempos X totalmente aleatórios são descritos pela distribuição exponencial.
+  = -,    0
+
+ 
+
+1 =   â  
+
+= 1/2
+
+24
+
+Parâmetros de sistemas de filas
+
+O número de chegada de usuários durante um intervalo de tempo de 0 a t tem distribuição de Poisson
+
+ -   = ! ,
+
+  = 1, 2, ...
+
+   =   â    = 
+
+25
+
+Medidas de efetividade de um sistema
+ Percentagem do tempo ocioso ou ocupado  Tempo médio que cada cliente gasta na fila de espera  Tempo médio gasto pelo cliente no sistema  Número médio de clientes na fila  Número médio de clientes no sistema  Probabilidade de existir um número n de clientes no sistema.
+26
+
+Parâmetros de sistemas de filas
+
+Os usuários ou clientes chegam ao sistema a uma razão, que é determinada pela quantidade de usuários dividida pelo intervalo de tempo de observação.
+A taxa de chegada é representada pela letra "lâmbda" e é calculada conforme fórmula abaixo:
+
+ú  á  
+
+ =
+
+  
+
+Obs: Taxa de chegada de usuários no sistema é descrito pelo intervalo de tempo entre chegadas sucessivas de usuários. Normalmente os clientes chegam um a um ou lote.
+27
+
+Parâmetros de sistemas de filas
+
+A frequência ou a velocidade com a qual os usuários são atendidos ou recebem o serviço é denominada de taxa de atendimento.
+A taxa de atendimento é representada pela letra µ "mi" e é calculada pela expressão abaixo:
+
+ú  á 
+
+ =
+
+  
+
+Obs: Taxa de atendimento é descrito pelo tempo de serviço por usuário. Cada servidor não precisa ser um indivíduo, mas pode ser um grupo de pessoas ou máquinas realizando simultaneamente um serviço.
+28
+
+Parâmetros de sistemas de filas
+Para tornar mais claras as definições dos parâmetros  e µ, vamos resolver o seguinte exemplo.
+Clientes chegam a um posto de atendimento e é observado que num intervalo de tempo de 5 minutos chegam 6 clientes. Qual é a taxa de chegada? Se no atendimento, em média, um usuário demanda 40 segundos, qual é a taxa de atendimento?
+29
+
+Parâmetros de sistemas de filas
+A chegada de 5 usuários num sistema de filas hipotético. Suponhamos que foram anotados os instantes de chegada dos usuários, denotados por ,   = 1, 2, 3, 4  5, medidos a partir do instante zero.
+
+1º usuário
+
+1 = 1 - 0
+
+2º usuário
+
+2 = 2 - 1
+
+3º usuário
+
+3 = 3 - 2
+
+4º usuário
+
+4 = 4 - 3
+
+5º usuário
+
+5 = 5 - 4
+
+30
+
+Parâmetros de sistemas de filas
+5  = 1 + 2 + 3 + 4 + 5
+A taxa de chegada  é o inverso da média dos tempos entre chegadas. O TMC é o tempo médio entre chegadas (média dos tempos entre chegadas)
+1  = 
+31
+
+Parâmetros de sistemas de filas
+Uma expressão análoga a expressão da taxa de chegada  relaciona a taxa de atendimento  e a média dos tempos de serviço, TMS.
+1  = 
+Depois de levantados os dados  e  de um determinado sistema de filas, precisamos obter grandezas que representem medidas objetivas da situação operacional da fila em regime estacionário. Tais grandezas são designadas como medidas de efetividade dos sistemas de filas.
+32
+
+Modelo M/M/1
+
+CHEGADA DE CLIENTES ...
+
+CANAL DE SERVIÇO
+
+SAÍDA
+
+Distr. Poisson Média  cheg/t
+Sistema de 1 fila e 1 canal
+
+FILA DE CLIENTES
+
+Distr. Exponencial Média  atend/t
+
+33
+
+Modelo M/M/1
+Características gerais
+ Chegadas: ocorrem segundo uma distribuição de Poisson com média  chegadas/tempo.
+ Tempos de atendimentos: seguem a distribuição exponencial com média 1/.  Número de atendimentos: segue a distribuição de Poisson com média ;  O atendimento à fila é feito pela ordem de chegada.  O número de possíveis clientes é suficientemente grande para que a população
+possa ser considerada infinita.  Condição de estabilidade do sistema:  < .
+34
+
+Modelo M/M/1
+
+Equação básica do sistema
+
+Probabilidade de haver n clientes no sistema
+
+ 
+
+=
+
+   
+
+ -  
+
+=
+
+1 -  
+
+ 0 = 1 - 
+
+Probabilidade de que o número de clientes no sistema seja superior a um certo valor r:
+ +1   >  = 
+35
+
+Modelo M/M/1
+Equação básica do sistema
+Probabilidade de que sistema esteja ocioso:
+ -    = 0 = 
+Probabilidade de que sistema esteja ocupado:
+   çã  =   > 0 = 
+36
+
+Modelo M/M/1
+
+Equação básica do sistema
+
+Probabilidade do tempo de espera no sistema (W) > t:
+
+  >  = - 1- ,
+
+   0
+
+Probabilidade do tempo de espera na fila (Wq) > t:
+
+  >  = - 1- ,
+
+   0
+
+37
+
+Modelo M/M/1
+Medidas de efetividade
+Número médio de clientes no sistema (L):
+  =  - 
+Número médio de clientes na fila (Lq):
+2  =   - 
+38
+
+Modelo M/M/1
+Medidas de efetividade
+Tempo médio gasto no sistema por cliente(W):
+1  =  - 
+Tempo médio de espera na fila por cliente (Wq):
+  =   - 
+39
+
+Modelo M/M/1
+Relações entre Wq, W, Lq e L
+
+ =   
+
+ =   
+
+  =  - 
+
+1  =  - 
+40
+
+Modelo M/M/1
+
+Exemplo 1
+
+Uma grande empresa siderúrgica dispõe de um conjunto numeroso de motores elétricos, instalados em seus galpões, que eventualmente apresentam defeitos oriundos de várias causas, inclusive choques mecânicos. Uma vez que o dano tenha sido constatado, a empresa imediatamente troca o equipamento por um reserva e recolhe o defeituoso para a seção de manutenção. Um levantamento estatístico do número de motores danificados por mês chegou aos dados da seguinte tabela:
+
+Mês
+
+Nº Equip. Danificados
+
+Mês
+
+Nº Equip. Danificados
+
+Mês
+
+Nº Equip. Danificados
+
+1
+
+9
+
+11
+
+9
+
+21
+
+11
+
+2
+
+8
+
+12
+
+12
+
+22
+
+12
+
+3
+
+11
+
+13
+
+11
+
+23
+
+11
+
+4
+
+10
+
+14
+
+13
+
+24
+
+13
+
+5
+
+8
+
+15
+
+10
+
+25
+
+9
+
+6
+
+11
+
+16
+
+13
+
+26
+
+11
+
+7
+
+13
+
+17
+
+10
+
+27
+
+13
+
+8
+
+13
+
+18
+
+12
+
+28
+
+10
+
+9
+
+12
+
+19
+
+11
+
+29
+
+10
+
+41
+
+10
+
+12
+
+20
+
+12
+
+30
+
+10
+
+Modelo M/M/1
+
+Exemplo 1
+
+A seção de manutenção da empresa opera atualmente quase em plena carga, tendo sido constatado em um levantamento que sua taxa de ocupação é de 88%, calcule:
+
+a) A distribuição de frequência relativa para o número de equipamentos danificados. b) Tempo médio que o motor permanece fora de serviço, em dias. c) Número médio de motores aguardando o início dos trabalhos de reparo.
+
+d) Tempo médio que o motor aguarda para início da manutenção.
+
+e) Número médio de motores fora de serviço, em dias.
+
+f) Probabilidade do sistema estar ocioso.
+
+g) Probabilidade do sistema estar ocupado.
+
+h) Probabilidade W>1.
+
+i) Probabilidade Wq>1.
+
+42
+
+Modelo M/M/1
+Exemplo 2
+Clientes chegam a uma barbearia, de um único barbeiro, com tempo médio entre chegadas de 20 minutos. O barbeiro gasta em média 15 minutos com cada cliente. a) Qual a probabilidade de um cliente não ter que esperar para ser servido? (0,25) b) Qual o número esperado de clientes no salão de barbeiro? e na fila? (L = 3 clientes, Lq=2,25
+clientes) c) Quanto tempo em média, um cliente permanece no salão? (W=1 hora) d) Quanto tempo em média, um cliente espera na fila? (Wq=45 minutos) e) Probabilidade do cliente esperar mais de 1 hora para ser atendido. f) Probabilidade do cliente ficar mais de 1 hora no salão. g) O barbeiro está considerando a possibilidade de colocar um segundo barbeiro desde que o tempo de permanência médio de cada cliente no salão passe 1,25 horas. Para quanto teria que aumentar a taxa de chegada para que o segundo barbeiro ficasse justificado? (=3,2 clientes/hora)43
+
+Modelo M/M/s>1
+
+CHEGADA DE
+CLIENTES ...
+
+Distr. Poisson Média  cheg/t
+
+FILA DE CLIENTES
+
+Sistema de 1 fila e n canais
+
+CANAIS DE SERVIÇO
+
+Nº
+
+de
+
+canais
+
+=
+
+S>1
+
+SAÍDA
+
+.
+
+. .
+
+Distr. Exponencial
+
+Média  atend/t
+
+44
+
+Modelo M/M/s>1
+
+Características gerais
+
+ Chegadas: ocorrem segundo uma distribuição de Poisson com média  chegadas/tempo.
+
+ Tempos de atendimentos: seguem a distribuição exponencial com média 1/.
+
+ Número de atendimentos: segue a distribuição de Poisson com média ;
+
+ O atendimento à fila é feito pela ordem de chegada.
+
+ Número de canais de serviço: S
+
+ O número de possíveis clientes é suficientemente grande para que a população possa ser considerada infinita.
+
+ Ritmo de serviço: .S
+
+
+
+Condição
+
+de
+
+estabilidade
+
+do
+
+sistema:
+
+
+
+<
+
+.S
+
+ou
+
+
+
+=
+
+ 
+
+<
+
+1
+
+45
+
+Modelo M/M/s>1
+
+Equações básicas do modelo
+
+Probabilidade de haver 0 cliente no sistema
+
+-1  
+
+ 
+
+1
+
+0 = 1  ! + ! × 1 -  
+
+=0
+
+Probabilidade de haver n clientes no sistema:
+
+  
+
+  
+
+ 
+
+ 
+
+ = ! × 0
+
+ = ! - × 0
+
+46
+
+Modelo M/M/s>1
+
+Equações básicas do modelo
+
+Probabilidade do tempo de espera no sistema (W) > t:
+
+  > 
+
+= -
+
+1
+
++
+
+0 !
+
+  1 - 
+
+1 - - -1-/  - 1 - /
+
+Probabilidade do tempo de espera na fila (Wq) > t:
+
+  >  = 1 -   = 0 - 1-  ,  
+
+-1
+
+  = 0 =  
+
+=0
+
+47
+
+Modelo M/M/s>1
+
+Medidas de efetividade
+
+Número médio de clientes na fila:
+
+
+
+=
+
+0 !
+
+  1 -  2
+
+Tempo médio de espera na fila:
+
+
+
+=
+
+ 
+
+ Número médio de clientes no sistema:  =  + 
+
+
+
+1
+
+Tempo médio gasto no sistema:  =  =  + 
+
+48
+
+Modelo M/M/s>1
+
+Exemplo 1
+Um sistema de uma fila e um canal está com sobrecarga de trabalho. Após análise estatística, o analista de pesquisa operacional descobriu que a média de chegadas de clientes ao sistema é de 30 por hora. O atendente tem capacidade para atender somente 20 clientes por hora. Dessa forma, ele está planejando criar mais uma seção de atendimento igual à primeira e passar a operar com dois canais e uma fila somente. Para essa nova situação, calcule:
+
+a) Número médio de clientes na fila.(Lq)
+
+b) Tempo médio que o cliente fica na fila.(Wq)
+
+c) Número médio de clientes no sistema.(L)
+
+d) Tempo médio que o cliente fica no sistema.(W)
+
+e) Probabilidade W>12 min.
+
+f) Probabilidade Wq>6 min.
+
+g) Probabilidade de haver 3 clientes no sistema.
+
+49
+
+Modelo M/M/s>1
+
+Exemplo 2
+
+O fechamento de várias agências bancárias ao redor de uma determinada agência provoca a necessidade de contratar novos servidores, pois a taxa de chegadas de clientes é agora de  = 0,60 clientes por minuto. O tempo de atendimento é prestado na ordem de chegada, com média igual a 2 minutos. O gerente decide colocar mais dois caixas. Considerando essa situação determine:
+
+a) A taxa de ocupação do sistema. (0,4)
+
+b) O número médio de clientes no sistema. (1,29)
+
+c) O número médio de clientes na fila. (0,094)
+
+d) A probabilidade de o sistema estar vazio. (0,294)
+
+e) A probabilidade de ter mais do que cinco clientes no sistema. (0,0091)
+
+f) O tempo médio de espera de um cliente na fila. (0,157)
+
+g) O tempo médio de permanência de um cliente no sistema. (2,16)
+
+h) Probabilidade W>3 min. (0,2506)
+
+i) Probabilidade Wq>2 min. (0,0233)
+
+50
+
+Referencial Bibliográfico
+- Frederick S. Hillier, Gerald J. Lieberman; Introdução à Pesquisa Operacional; 9ª Edição, Editora Mc Graw Hill; 2013. - Marcos Arenales, Vinícius Armentano, Reinaldo Morabito, HoracioYanasse; Pesquisa Operacional; 6ª Edição, Editora
+Campus, 2007. - Eduardo L. de Andrade, Introdução a Pesquisa Operacional; 4ª Edição; Editora LTC; 2009. - Wagner, H.M., Pesquisa Operacional, 2a edição. Prentice-Hall do Brasil, 1986. - Taha, H. A., Pesquisa Operacional, 8a edição. Pearson (Prentice-Hall), 2008
+
+Sobre a disciplina
+Dúvidas?
+52
+
+Obrigado!
+
+

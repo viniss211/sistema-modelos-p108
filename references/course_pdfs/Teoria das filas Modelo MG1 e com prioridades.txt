@@ -1,0 +1,853 @@
+Otimização II
+Prof. Dr. Paulo Roberto Maia
+Paulo.maia@inatel.br P108 ­ Otimização II
+
+Agenda
+ Modelo M/M/1  Modelo M/M/s>1  Modelo M/M/1/K  Modelo M/M/s>1/K  Modelo M/M/1/N  Modelo M/M/s>1/N  Modelo M/G/1  Modelo com prioridades
+2
+
+Modelo M/G/1
+
+CHEGADA DE CLIENTES ...
+
+CANAL DE SERVIÇO
+
+SAÍDA
+
+Distr. Poisson Média  cheg/t
+
+FILA DE CLIENTES
+
+Média  atendimentos/t
+
+Sistema de 1 fila e 1 canal
+
+3
+
+Modelo M/G/1
+
+Características gerais
+
+ Chegadas: ocorrem segundo uma distribuição de Poisson com média  chegadas/tempo.
+ Tempos de atendimento: não é imposta nenhuma restrição de como deve ser essa distribuição de tempos de atendimento. É necessário apenas conhecer a média 1/ e a variância 2.
+
+ A hipótese dos tempos entre atendimentos exponenciais implica que as chegadas ocorrem aleatoriamente (um processo de entrada de Poisson), que é uma aproximação razoável em muitas situações, mas não para o caso em que as chegadas são cuidadosamente programadas ou reguladas.
+
+ Não é imposta nenhuma restrição de como deve ser essa distribuição de
+
+tempos de atendimento. Na realidade, é necessário apenas conhecer (ou
+
+estimar) a média 1/ e a variância 2 dessa distribuição.
+
+4
+
+Modelo M/G/1
+
+Medidas de efetividade
+
+Probabilidade de haver 0 cliente no sistema: 0 = 1 - 
+
+22 + 2 Número médio de clientes na fila:  = 2(1 - )
+
+Tempo médio de
+
+espera na fila: 
+
+=
+
+ 
+
+Número médio de clientes no sistema:  =  +  1
+Tempo médio de espera no sistema:  =  + 
+
+Essa fórmula é um dos resultados mais importantes na teoria das filas em razão de sua facilidade de uso e o predomínio de sistemas de filas M/G/1 na prática. Essa equação para Lq (ou seu equivalente para Wq) é comumente chamada fórmula de Pollaczek-Khintchine, em homenagem aos dois pioneiros no desenvolvimento da teoria das filas que obtiveram a fórmula no início dos anos 30.
+5
+
+Modelo M/G/1
+Exemplo 1
+O lava-rápido automático é uma instalação com apenas uma vaga. Os carros chegam de acordo com uma distribuição de Poisson com uma média de 4 carros por hora e podem esperar no estacionamento da instalação ou na rua adjacente à instalação, se a vaga estiver ocupada. O tempo para lavar e limpar um carro é exponencial, com uma média de 10 minutos. Isso significa que, para todos os efeitos práticos, não há limite para o tamanho do sistema. O gerente da instalação deseja determinar o tamanho do estacionamento. Para esta situação, temos  = 4 carros por hora e  = 60/10 = 6 carros por hora. Como  =  < 1, o sistema pode operar em condições de estado estacionário.
+a) Determine L, Lq, W e Wq.
+b) Suponha que um novo sistema seja instalado de modo que o tempo de atendimento para todos os carros seja constante e igual a 10 minutos, determine L, Lq, W e Wq.
+c) Qual a razão entre Lq dos modelos M/G/1 e M/M/1?
+6
+
+Modelo M/G/1
+Exemplo 2
+Marsha opera uma banquinha de café expresso. Os clientes chegam de acordo com um processo de Poisson a uma taxa média de 25 por hora. O tempo necessário para Marsha servir um cliente tem uma distribuição exponencial com média de 90 segundos. a) Encontre L, Lq, W e Wq. (Lq=1,042; L=1,667; Wq=0,042; W=0,067) b) Suponha que Marsha seja substituída por uma máquina automática de café expresso que precise exatamente de 90 segundos para cada cliente operar. Encontre L, Lq, W e Wq. (Lq=0,521; L=1,146; Wq=0,021; W=0,046) c) Qual é a razão entre Lq no item (b) e Lq no item (a)? (0,5) d) Use o método de tentativa e erro com o gabarito para o modelo M/G/1 para verificar aproximadamente quanto Marsha precisaria reduzir o tempo de atendimento esperado para alcançar o mesmo Lq obtido com a máquina automática. (73)
+7
+
+Modelo com prioridades
+Características gerais
+Parte-se do pressuposto da existência de um processo de entrada de Poisson e tempos de atendimento exponenciais para cada classe de prioridades.
+Prioridades sem interrupção, um cliente que está sendo atendido não pode ser colocado de volta para a fila (preterido) se um cliente com prioridade maior entrar no sistema de filas.
+Prioridades com interrupção, o cliente de menor prioridade que está sendo atendido é preterido (colocado de volta para a fila) toda vez que um cliente com prioridade maior entrar no sistema de filas.
+8
+
+Modelo com prioridades
+Características gerais
+
+Fila 1
+
+1 2
+3
+
+Fila 2 Fila 3
+
+
+
+Fila k
+
+9
+
+Modelo com prioridades
+Medidas de efetividade com interrupção
+
+Tempo médio de espera no sistema:
+
+ = (1)
+
+1
+
+-
+
+=-11 
+
+
+
+×
+
+1
+
+-
+
+=1 
+
+
+
+ Número médio de clientes na fila:  =  - 
+
+1 Tempo médio de espera na fila:  =  - 
+
+Número médio de clientes no sistema:  = 
+
+10
+
+Modelo com prioridades
+
+Medidas de efetividade sem interrupção
+
+Tempo médio de espera no sistema:
+
+ = 1
+
+ -  -1  !   ! + 
+=0
+
+1
+
+-
+
+=-11 
+
+
+
+1
+
+-
+
+=1 
+
+
+
+1 + 
+
+ Número médio de clientes na fila:  =  - 
+
+1 Tempo médio de espera na fila:  =  - 
+
+Número médio de clientes no sistema:  = 
+
+   = 
+11
+
+Modelo com prioridades
+
+Exemplo 1
+
+Na sala de emergências de um Hospital Municipal, o administrador percebeu que os pacientes não são
+
+tratados segundo a regra dos primeiros que chegam serão os primeiros a ser atendidos. Em vez disso, a
+
+enfermeira que recepciona os pacientes que chegam os divide, basicamente, em três categorias: (1) casos
+
+críticos, nos quais o pronto atendimento é vital para a sobrevivência do paciente; (2) casos graves, cujo
+
+tratamento prévio é importante para impedir maior agravamento; e (3) casos estáveis, em que o tratamento
+
+pode ser retardado sem consequências médicas adversas. Os pacientes são então tratados nessa ordem de
+
+prioridade, em que aqueles na mesma categoria são normalmente admitidos de acordo com a regra dos
+
+primeiros que chegam serão os primeiros a ser atendidos. Um médico interromperá o tratamento de um
+
+paciente caso surja um novo caso em uma categoria de maior prioridade. Aproximadamente 10% dos
+
+pacientes recaem na primeira categoria, 30% na segunda e 60% na terceira. Como os casos mais graves serão
+
+enviados ao hospital para cuidados posteriores após receber tratamento de emergência, o tempo de
+
+tratamento médio gasto por um médico na sala de emergências na verdade não difere muito entre essas
+
+categorias. O administrador decidiu usar um modelo de filas de disciplina de prioridades como uma
+
+representação razoável desse sistema de filas, em que as três categorias de pacientes constituem as três classes
+
+de prioridades no modelo. Como o tratamento é interrompido pela chegada de um caso de prioridade mais
+
+alta, o modelo de prioridades com interrupção é o indicado. Tendo em vista os dados previamente disponíveis
+
+(µ=3 e =2), as porcentagens anteriores resultam em 1=0,2, 2=0,6 e 3=1,2. Calcule L, Lq, W e Wq.
+
+12
+
+Modelo com prioridades
+
+Exemplo 1 Sem interrupção
+
+Para S=1,  = , , tem-se:
+
+1 = 1
+
+ -  -1  !   ! + 
+=0
+
+1 1 = 1 -  = 0, 23809
+
+1
+
+-
+
+=-11 
+
+
+
+1
+
+-
+
+=1 
+
+
+
+1
+
+=
+
+1
+
+-
+
+1 
+
+=
+
+0,047619
+
+1 +  = 0,5714
+1 = 11 = 0,11428
+
+Para S=1,  = , , tem-se:
+
+2 = 0,65800
+
+1 2 = 2 -  = 0,32467
+
+2 = 22 = 0,39480
+
+ 2 = 2 -  = 0,19480
+
+Para S=1,  = , , tem-se:
+
+3 = 1,24242
+
+1 3 = 3 -  = 0,90909
+
+3 = 33 = 1,4909
+
+ 3 = 3 -  = 1,0909
+
+13
+
+Modelo com prioridades
+
+Exemplo 1 Sem interrupção
+
+Para S=2,  = , , tem-se:
+
+1 = 1
+
+ -  -1  !   ! + 
+=0
+
+1 1 = 1 -  = 0, 02874
+
+1
+
+-
+
+=-11 
+
+
+
+1
+
+-
+
+=1 
+
+
+
+1
+
+=
+
+1
+
+-
+
+1 
+
+=
+
+0,00574
+
+1 +  = 0,36207
+1 = 11 = 0,07241
+
+Para S=2,  = , , tem-se:
+
+2 = 0,36649
+
+1 2 = 2 -  = 0,03316
+
+2 = 22 = 0,21989
+
+ 2 = 2 -  = 0,01989
+
+Para S=2,  = , , tem-se:
+
+3 = 0,38141
+
+1 3 = 3 -  = 0,04808
+
+3 = 33 = 0,45769
+
+ 3 = 3 -  = 0,05769
+
+14
+
+Modelo com prioridades
+
+Exemplo 1 Com interrupção
+
+Para S=1 tem-se:
+
+1 = (1)
+
+1
+
+-
+
+=-11 
+
+
+
+×
+
+1
+
+-
+
+=1 
+
+
+
+1 1 = 1 -  = 0,0238
+
+1
+
+1
+
+=  - 1 = 3 - 0,2 = 0,3571
+
+1 = 11 = 0,07142
+
+1
+
+=
+
+1
+
+-
+
+1 
+
+=
+
+0,004753
+
+2 = (1)
+
+1
+
+-
+
+=-11 
+
+
+
+×
+
+1
+
+-
+
+=1 
+
+
+
+
+
+3
+
+= ( - 1)[ - (1 + 2) = 3 - 0,2 [3 - 0,2 + 0,6 ] = 0,4870
+
+1 2 = 2 -  = 0,1537
+
+2 = (1 + 2)2 = 0,3896
+
+2
+
+=
+
+2
+
+-
+
+1
+
++ 
+
+2
+
+=
+
+0,1229
+
+3 = (1)
+
+1
+
+-
+
+=-11 
+
+
+
+×
+
+1
+
+-
+
+=1 
+
+
+
+ = [ - 1 + 2 ][ - 1 + 2 + 3 ] = 1,3636
+
+1 3 = 3 -  = 1,0303
+
+3 = (1 + 2 + 3)3 = 2,7272
+
+3
+
+=
+
+3
+
+-
+
+1
+
++
+
+2 
+
++
+
+3
+
+=
+
+2,0605
+
+15
+
+Modelo com prioridades
+
+Exemplo 1 Com interrupção
+
+Para S=2 tem-se:
+
+-1    
+
+1
+
+0 = 1  ! + ! × 1 - () = 0,9355
+
+=0
+
+1
+
+=
+
+0() ! (1 - )2
+
+=
+
+7,4156
+
+-
+
+05
+
+1
+
+=
+
+1
+
++
+
+1 
+
+= 0,06674
+
+1
+
+=
+
+1 1
+
+=
+
+0,33370
+
+1 1 = 1 -  = 0,000367
+
+1/(1+ 2) = 1/4
+
+2/(1+ 2) = 3/4
+
+1-2
+
+=
+
+1 4
+
+1
+
++
+
+3 4
+
+2
+
+Além disso, como o tempo de espera previsto é o mesmo para qualquer disciplina da fila, 1-2
+
+também deve ser igual a W para o modelo M/M/s, com s=2, que resulta em  = 3,  = 1+ 2 = 0,8
+
+ 
+
+=
+
+1
+
+1 +
+
+2
+
+
+
+1
+
++
+
+1
+
+2 +
+
+2
+
+
+
+2
+
+=
+
+1
+
+1 +
+
+2
+
+
+
+1 -
+
+1
+
++
+
+1
+
+2 +
+
+2
+
+(
+
+-
+
+ 1)[ -
+
+(1
+
++
+
+2)
+
+1  -  + 2
+
+ 
+
+=
+
+1 ( -
+
+1)
+
++
+
+(
+
+-
+
+2 1)(
+
+-
+
+
+
+)
+
+=
+
+1 (
+
+ -  + 2 - 1)( -  )
+
+=
+
+( - 1) ( -  )
+
+1 =  - 
+
+16
+
+Modelo com prioridades
+
+Exemplo 1 Com interrupção
+
+com s=2, que resulta em  = 3,  = 1+ 2 = 0,8
+
+1-2 = 0,33937
+
+4
+
+1
+
+2 = 3 0,33937 - 4 (0,33370) = 0,34126
+
+1 2 = 2 -  = 0,00793
+
+2 = 2 = 0,8 × 0,34126 = 0,27300
+
+
+
+0,8
+
+2 = 2 -  = 0,27300 - 3 = 0,00634
+
+com s=2, que resulta em  = 3,  = 1+ 2+3= 2
+
+1-3 = 0,11 + 0,32 + 0,63 = 0,375
+
+1 3 = 0,6 [0,375 - 0,1 0,33370 - 0,3 0,34126 ] = 0,39875
+
+1 3 = 3 -  = 0,06542
+
+3 = 3 = 2 × 0,39875 = 0,79751
+
+
+
+2
+
+3 =  -  = 0,79751 - 3 = 0,13084
+
+17
+
+Modelo com prioridades
+
+Exemplo 2
+
+Uma máquina processa dois tipos de produtos 1 e 2. Para processar uma unidade do produto 1, a máquina consome em média 3 minutos (isto é, 1/20 hora por produto), com variância de 2 minutos² (isto é, 1/1.800 hora²), e para processar uma unidade do produto 2, ela leva em média 4 minutos (1/15 hora por produto), também com variância de 2 minutos² (1/1.800 hora²). Se os processos de chegada dos produtos 1 e 2 têm distribuição de Poisson, com taxas de dez unidades do produto 1 por hora e cinco unidades do produto 2 por hora, respectivamente, e a disciplina de fila for SPT (Menor Tempo de Processamento), determine o tempo médio de permanência de cada produto no sistema.
+
+Note que 1 = 10 unidades por hora, 2 = 5 unidades por hora, 1 = 20 unidades por hora
+
+( 1
+
+=
+
+1 20
+
+),
+
+2 = 15
+
+unidades
+
+por
+
+hora( 2
+
+=
+
+1 15
+
+)
+
+,
+
+(1) = (2) = 1/1.800 2.
+
+Logo, 1 = 1020 = 0,5  2 = 5/15  0,33. Como a disciplina de fila é SPT, o produto 1 tem
+
+prioridade de processamento sobre o produto 2.
+
+Dado que 1 + 2 < 1, o sistema atinge um equilíbrio com ambos os produtos. Segue-se que o
+
+tempo médio de espera em fila de cada produto é:
+
+18
+
+Modelo com prioridades
+
+Exemplo 2
+
+ 
+
+=
+
+=1 (  + ()2) 2(1 - =-11 1)(1 - =1 1)
+
+ 1
+
+=
+
+2=1 (  + ()2) 2(1 - 11=-11 1)(1 - 1=1 1)
+
+=
+
+10
+
+1 1800
+
++
+
+1 202
+
++
+
+1 1800
+
++
+
+1 152
+
+2(1 - 0)(1 - 0,5)
+
+ 0,06 
+
+ 2
+
+=
+
+2=1 ( 2(1 - 12=-11
+
+ + 1)(1
+
+ ( )2 ) - 2=1 1
+
+=
+
+10
+
+1 1800
+
++
+
+1 202
+
++
+
+1 1800
+
++
+
+1 152
+
+2(1 - 0,5)(1 - 0,88)
+
+ 0,33 
+
+Logo: 1
+ 1 =  1 +  1 = 20 + 0,06  0,11 hora
+
+1 = 10 × 0,11  1,1
+
+10 1 = 1,1 - 20  1,10
+
+1  2 =  2 +  2 = 15 + 0,33  0,40 hora
+
+2 = 5 × 0,4  2
+
+5 2 = 2 - 15  1,67 19
+
+Modelo com prioridades
+Exemplo 3
+Uma delegacia policial classifica as chamadas em dois tipos: emergenciais (tipo 1) e não emergenciais (tipo 2). As chamadas do tipo 1 têm prioridade (sem interrupção) sobre as chamadas do tipo 2. Os intervalos de tempo entre chegadas das chamadas de cada tipo são exponenciais, com taxas 1 = 10 e 2 = 20 chamadas por hora, respectivamente. A delegacia tem S = 5 viaturas para atender as chamadas e os tempos de serviço de cada viatura (tempo de viagem e tempo de atendimento no local da chamada) também são exponenciais, com taxas  = 7,5 chamadas por hora. Determine os tempos médios de espera em fila das chamadas de cada tipo. ( 1 = 0,0201   2 = 0,1007 )
+20
+
+Referencial Bibliográfico
+- Frederick S. Hillier, Gerald J. Lieberman; Introdução à Pesquisa Operacional; 9ª Edição, Editora Mc Graw Hill; 2013. - Marcos Arenales, Vinícius Armentano, Reinaldo Morabito, HoracioYanasse; Pesquisa Operacional; 6ª Edição, Editora
+Campus, 2007. - Eduardo L. de Andrade, Introdução a Pesquisa Operacional; 4ª Edição; Editora LTC; 2009. - Wagner, H.M., Pesquisa Operacional, 2a edição. Prentice-Hall do Brasil, 1986. - Taha, H. A., Pesquisa Operacional, 8a edição. Pearson (Prentice-Hall), 2008
+
+Sobre a disciplina
+Dúvidas?
+22
+
+Obrigado!
+
+
